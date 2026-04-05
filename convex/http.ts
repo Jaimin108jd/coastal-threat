@@ -1,10 +1,10 @@
 import { httpRouter } from "convex/server";
-import { auth } from "@convex-dev/better-auth/server";
+import { authComponent, createAuth } from "./auth";
 import { ingestThreatData } from "./ingestion";
 
 const http = httpRouter();
 
-auth.addHttpRoutes(http);
+authComponent.registerRoutes(http, createAuth);
 
 http.route({
     path: "/ingest",
